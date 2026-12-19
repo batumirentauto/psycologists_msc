@@ -4,7 +4,9 @@
 *.py
 *.csv
 *.json
+!psychologists_enriched_20.json
 sites/*.json
+crm_data
 qa_photos
 raw_facts
 reference_salam_ru.html
