@@ -10,8 +10,8 @@
   <meta property="og:title" content="Анна Мохова — психоаналитический психолог, ТФП-терапевт и супервизор в Москве">
   <meta property="og:description" content="Психоаналитическая терапия, ТФП, парные сессии, группанализ и супервизия в Москве (м. Семёновская) и онлайн. Практика с 2006 года, член РПО.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../../generated/anna-mokhova/hero.jpg">
-  <link rel="stylesheet" href="../shared/styles.css?v=3">
+  <meta property="og:image" content="/generated/anna-mokhova/hero.jpg">
+  <link rel="stylesheet" href="/sites/shared/styles.css?v=3">
 </head>
 <body>
   <header class="nav">
@@ -35,7 +35,7 @@
     <section class="hero">
       <div class="hero-bg">
         <picture>
-          <img src="../../generated/anna-mokhova/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="Мохова Анна Евгеньевна">
+          <img src="/generated/anna-mokhova/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="Мохова Анна Евгеньевна">
         </picture>
       </div>
       <div class="wrap">
@@ -158,7 +158,7 @@
     <section class="trust feature-auto" id="principles">
       <div class="trust-grid">
         <div class="trust-image">
-          <img src="../../generated/anna-mokhova/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Мохова Анна Евгеньевна — принципы работы">
+          <img src="/generated/anna-mokhova/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Мохова Анна Евгеньевна — принципы работы">
         </div>
         <div class="trust-copy reveal">
           <div class="eyebrow">Профессиональная позиция</div>
@@ -177,7 +177,7 @@
     <section aria-labelledby="author-principle" class="portrait-band feature-auto">
       <h2 class="sr-only" id="author-principle">Мохова Анна Евгеньевна</h2>
       <div class="photo">
-        <img alt="Мохова Анна Евгеньевна" decoding="async" height="1248" loading="lazy" src="../../generated/anna-mokhova/quote.jpg" width="832">
+        <img alt="Мохова Анна Евгеньевна" decoding="async" height="1248" loading="lazy" src="/generated/anna-mokhova/quote.jpg" width="832">
       </div>
       <div class="wrap">
         <div class="portrait-copy reveal">
@@ -358,6 +358,24 @@
       formStatus.textContent = "Спасибо, ваша заявка отправлена. Анна Мохова свяжется с вами в ближайшее время для согласования даты и времени встречи.";
       formStatus.className = 'form-status success';
     });
+  </script>
+  <script>
+  (function() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === '1' || localStorage.getItem('pasha_ignore_visits') === '1') return;
+      var slug = "anna-mokhova";
+      var k = 'psy_v_' + slug;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      var payload = JSON.stringify({ slug: slug, path: window.location.pathname });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/visit', new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+      }
+    } catch(e) {}
+  })();
   </script>
 </body>
 </html>

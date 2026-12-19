@@ -10,8 +10,8 @@
   <meta property="og:title" content="Анастасия Кожевникова — психолог, психоаналитический терапевт и нейрокоуч в Москве">
   <meta property="og:description" content="Индивидуальные консультации, психоаналитическая терапия и нейрокоучинг в Москве и онлайн. Магистр психологии (МИП), сертификация ECA и ICI.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../../generated/anastasia-kozhevnikova/hero.jpg">
-  <link rel="stylesheet" href="../shared/styles.css?v=3">
+  <meta property="og:image" content="/generated/anastasia-kozhevnikova/hero.jpg">
+  <link rel="stylesheet" href="/sites/shared/styles.css?v=3">
 </head>
 <body>
   <header class="nav">
@@ -35,7 +35,7 @@
     <section class="hero">
       <div class="hero-bg">
         <picture>
-          <img src="../../generated/anastasia-kozhevnikova/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="Кожевникова Анастасия Владимировна">
+          <img src="/generated/anastasia-kozhevnikova/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="Кожевникова Анастасия Владимировна">
         </picture>
       </div>
       <div class="wrap">
@@ -158,7 +158,7 @@
     <section class="trust feature-auto" id="principles">
       <div class="trust-grid">
         <div class="trust-image">
-          <img src="../../generated/anastasia-kozhevnikova/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Кожевникова Анастасия Владимировна — принципы работы">
+          <img src="/generated/anastasia-kozhevnikova/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Кожевникова Анастасия Владимировна — принципы работы">
         </div>
         <div class="trust-copy reveal">
           <div class="eyebrow">Принципы практики</div>
@@ -177,7 +177,7 @@
     <section aria-labelledby="author-principle" class="portrait-band feature-auto">
       <h2 class="sr-only" id="author-principle">Кожевникова Анастасия Владимировна</h2>
       <div class="photo">
-        <img alt="Кожевникова Анастасия Владимировна" decoding="async" height="1248" loading="lazy" src="../../generated/anastasia-kozhevnikova/quote.jpg" width="832">
+        <img alt="Кожевникова Анастасия Владимировна" decoding="async" height="1248" loading="lazy" src="/generated/anastasia-kozhevnikova/quote.jpg" width="832">
       </div>
       <div class="wrap">
         <div class="portrait-copy reveal">
@@ -343,6 +343,24 @@
       formStatus.textContent = "Спасибо, заявка получена. Анастасия свяжется с вами в ближайшее время, чтобы согласовать формат и дату встречи.";
       formStatus.className = 'form-status success';
     });
+  </script>
+  <script>
+  (function() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === '1' || localStorage.getItem('pasha_ignore_visits') === '1') return;
+      var slug = "anastasia-kozhevnikova";
+      var k = 'psy_v_' + slug;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      var payload = JSON.stringify({ slug: slug, path: window.location.pathname });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/visit', new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+      }
+    } catch(e) {}
+  })();
   </script>
 </body>
 </html>

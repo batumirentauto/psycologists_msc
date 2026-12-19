@@ -10,8 +10,8 @@
   <meta property="og:title" content="Татьяна Егорова — психолог 1-й категории (МСППН), гештальт- и травматерапевт в Москве">
   <meta property="og:description" content="Татьяна Егорова — психолог 1-й квалификационной категории (аттестация МСППН), стаж 13+ лет, гештальт- и травматерапевт. Взрослые, подростки от 14 лет и пары. Москва — 5 000 ₽, онлайн — 4 500 ₽.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../../generated/tatyana-egorova/hero.jpg">
-  <link rel="stylesheet" href="../shared/styles.css?v=3">
+  <meta property="og:image" content="/generated/tatyana-egorova/hero.jpg">
+  <link rel="stylesheet" href="/sites/shared/styles.css?v=3">
 </head>
 <body>
   <header class="nav">
@@ -35,7 +35,7 @@
     <section class="hero">
       <div class="hero-bg">
         <picture>
-          <img src="../../generated/tatyana-egorova/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="Егорова Татьяна Евгеньевна">
+          <img src="/generated/tatyana-egorova/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="Егорова Татьяна Евгеньевна">
         </picture>
       </div>
       <div class="wrap">
@@ -158,7 +158,7 @@
     <section class="trust feature-auto" id="principles">
       <div class="trust-grid">
         <div class="trust-image">
-          <img src="../../generated/tatyana-egorova/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Егорова Татьяна Евгеньевна — принципы работы">
+          <img src="/generated/tatyana-egorova/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Егорова Татьяна Евгеньевна — принципы работы">
         </div>
         <div class="trust-copy reveal">
           <div class="eyebrow">Ценности в работе</div>
@@ -177,7 +177,7 @@
     <section aria-labelledby="author-principle" class="portrait-band feature-auto">
       <h2 class="sr-only" id="author-principle">Егорова Татьяна Евгеньевна</h2>
       <div class="photo">
-        <img alt="Егорова Татьяна Евгеньевна" decoding="async" height="1248" loading="lazy" src="../../generated/tatyana-egorova/quote.jpg" width="832">
+        <img alt="Егорова Татьяна Евгеньевна" decoding="async" height="1248" loading="lazy" src="/generated/tatyana-egorova/quote.jpg" width="832">
       </div>
       <div class="wrap">
         <div class="portrait-copy reveal">
@@ -343,6 +343,24 @@
       formStatus.textContent = "Спасибо, заявка отправлена. Татьяна Евгеньевна свяжется с вами в ближайшее время, чтобы согласовать дату и формат встречи.";
       formStatus.className = 'form-status success';
     });
+  </script>
+  <script>
+  (function() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === '1' || localStorage.getItem('pasha_ignore_visits') === '1') return;
+      var slug = "tatyana-egorova";
+      var k = 'psy_v_' + slug;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      var payload = JSON.stringify({ slug: slug, path: window.location.pathname });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/visit', new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+      }
+    } catch(e) {}
+  })();
   </script>
 </body>
 </html>

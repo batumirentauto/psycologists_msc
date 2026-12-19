@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM Паши — 20 московских психологов</title>
+  <style>
+    :root {
+      --bg: #f5f3ef;
+      --card: #ffffff;
+      --wine: #73162b;
+      --ink: #1c1917;
+      --muted: #6b635e;
+      --border: #e5ded7;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --blue: #0369a1;
+      --blue-bg: #e0f2fe;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --purple: #6d28d9;
+      --purple-bg: #ede9fe;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 0 20px; }
+    header {
+      background: #1d1215;
+      color: #fff;
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .head-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+    .head-sub { font-size: .8rem; color: rgba(255,255,255,.68); margin-top: 2px; }
+    .head-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .hbtn {
+      border: 1px solid rgba(255,255,255,.24);
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .hbtn:hover { background: rgba(255,255,255,.18); }
+    .hbtn.active { background: #15803d; border-color: #15803d; }
+    .hbtn.tg-ok { border-color: #38bdf8; color: #bae6fd; }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 14px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .stat small { display: block; font-size: .72rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+    .stat strong { font-size: 1.35rem; display: block; margin-top: 2px; }
+    .stat.hot strong { color: var(--green); }
+    .stat.deal strong { color: var(--wine); }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .fbtn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: .8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .fbtn.active, .fbtn:hover { background: var(--wine); color: #fff; border-color: var(--wine); }
+    .search-input {
+      padding: 7px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: .85rem;
+      min-width: 220px;
+      background: var(--card);
+    }
+
+    .recent-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+    .recent-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      font-size: .88rem;
+      color: var(--wine);
+    }
+    .recent-list {
+      margin: 10px 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+      font-size: .8rem;
+    }
+    .recent-list li {
+      background: var(--bg);
+      padding: 7px 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lead-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,.025);
+    }
+    .lead-card.has-visits {
+      border-left: 4px solid var(--green);
+    }
+    .lead-card.is-deal {
+      border-left: 4px solid var(--wine);
+      background: #fffafb;
+    }
+    .lead-top {
+      display: grid;
+      grid-template-columns: 76px 1fr auto;
+      gap: 14px;
+      align-items: start;
+    }
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 10px;
+      object-fit: cover;
+      object-position: right top;
+      background: #e8e3dc;
+    }
+    .lead-title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .num {
+      background: var(--wine);
+      color: #fff;
+      font-weight: 700;
+      font-size: .74rem;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .src-badge {
+      background: #f3e8eb;
+      color: var(--wine);
+      font-size: .72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+    .lead-name { margin: 0; font-size: 1.08rem; font-weight: 700; }
+    .lead-meta { margin: 4px 0 0; font-size: .82rem; color: var(--muted); }
+    .lead-angle { margin: 5px 0 0; font-size: .8rem; color: #44403c; background: #faf7f4; padding: 5px 9px; border-radius: 6px; border: 1px solid #efe9e2; }
+
+    .visit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .visit-pill.visited { background: var(--green-bg); color: var(--green); }
+    .visit-pill.none { background: #f1efec; color: var(--muted); font-weight: 600; }
+
+    .quick-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 12px 0;
+      padding: 10px 0;
+      border-top: 1px solid #f0ebe5;
+      border-bottom: 1px solid #f0ebe5;
+    }
+    .qbtn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: .8rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .qbtn:hover { background: var(--bg); }
+    .qbtn.copy { background: #1c1917; color: #fff; border-color: #1c1917; }
+    .qbtn.copy:hover { background: #332e2b; }
+    .qbtn.tg { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+    .qbtn.wa { background: #dcfce7; color: #15803d; border-color: #bbf7d0; }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sbtn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #faf8f6;
+      color: #57534e;
+      font-size: .78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .12s;
+    }
+    .sbtn:hover { border-color: #a8a29e; }
+    .sbtn.active[data-st="not_called"] { background: #e7e5e4; color: #1c1917; border-color: #a8a29e; }
+    .sbtn.active[data-st="no_answer"] { background: var(--amber-bg); color: var(--amber); border-color: #fcd34d; }
+    .sbtn.active[data-st="messaged"] { background: var(--blue-bg); color: var(--blue); border-color: #7dd3fc; }
+    .sbtn.active[data-st="sent_link"] { background: var(--purple-bg); color: var(--purple); border-color: #c4b5fd; }
+    .sbtn.active[data-st="thinking"] { background: #ffedd5; color: #c2410c; border-color: #fdba74; }
+    .sbtn.active[data-st="edits"] { background: #fef9c3; color: #854d0e; border-color: #fde047; }
+    .sbtn.active[data-st="rejected"] { background: var(--red-bg); color: var(--red); border-color: #fca5a5; }
+    .sbtn.active[data-st="deal"] { background: var(--green); color: #fff; border-color: var(--green); }
+
+    .note-row {
+      display: grid;
+      grid-template-columns: 1fr 200px auto;
+      gap: 8px;
+      align-items: center;
+    }
+    .note-input, .cb-input {
+      width: 100%;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: .82rem;
+      background: #fff;
+    }
+    .save-ind { font-size: .74rem; color: var(--green); font-weight: 600; min-width: 78px; text-align: right; }
+
+    /* Login overlay */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: #1d1215;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .login-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 28px;
+      width: min(380px, 100%);
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+    .login-box h2 { margin: 0 0 6px; font-size: 1.25rem; color: var(--wine); }
+    .login-box p { margin: 0 0 18px; font-size: .86rem; color: var(--muted); }
+    .login-box input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: .95rem;
+      margin-bottom: 12px;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 11px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--wine);
+      color: #fff;
+      font-size: .92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .login-err { color: var(--red); font-size: .82rem; margin: 8px 0 0; min-height: 18px; }
+
+    @media (max-width: 900px) {
+      .stats-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .lead-top { grid-template-columns: 60px 1fr; }
+      .avatar { width: 60px; height: 60px; }
+      .visit-wrap { grid-column: 1 / -1; }
+      .note-row { grid-template-columns: 1fr; }
+      .save-ind { text-align: left; }
+    }
+    @media (max-width: 520px) {
+      .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .search-input { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="login-screen" style="display:none">
+    <form class="login-box" id="login-form">
+      <h2>CRM · Психологи Москва</h2>
+      <p>Введите пароль для доступа к базе звонков и мониторингу посещений.</p>
+      <input type="password" id="pw-input" placeholder="Пароль" required autofocus>
+      <button type="submit">Войти</button>
+      <p class="login-err" id="login-err"></p>
+    </form>
+  </div>
+
+  <header>
+    <div class="wrap head-top">
+      <div>
+        <h1>CRM Паши · 20 московских психологов</h1>
+        <div class="head-sub" id="sub-info">Загрузка данных…</div>
+      </div>
+      <div class="head-actions">
+        <button class="hbtn" id="btn-ignore" onclick="toggleIgnoreMe()">Мои клики: считаются</button>
+        <button class="hbtn" id="btn-tg-test" onclick="testTelegram()">Тест Telegram</button>
+        <button class="hbtn" onclick="loadState()">↻ Обновить</button>
+        <a class="hbtn" href="/sites/index.html" target="_blank" style="text-decoration:none">Витрина 20 сайтов</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" style="padding-bottom:60px">
+    <section class="stats-bar" id="stats-bar"></section>
+
+    <details class="recent-box" id="recent-box">
+      <summary id="recent-summary">Лента последних посещений сайтов (0)</summary>
+      <ul class="recent-list" id="recent-list"></ul>
+    </details>
+
+    <div class="toolbar">
+      <div class="filters" id="filters"></div>
+      <input class="search-input" id="search-input" placeholder="Поиск по имени или телефону…" oninput="renderLeads()">
+    </div>
+
+    <div id="leads-container"></div>
+  </main>
+
+  <script>
+    const STATUSES = [
+      { id: 'not_called', label: 'Не звонил' },
+      { id: 'no_answer', label: 'Недозвон' },
+      { id: 'messaged', label: 'Написал в ТГ/WA' },
+      { id: 'sent_link', label: 'Отправил ссылку' },
+      { id: 'thinking', label: 'Думает / перезвонить' },
+      { id: 'edits', label: 'Правки' },
+      { id: 'rejected', label: 'Отказ' },
+      { id: 'deal', label: '✅ Сделка' },
+    ];
+
+    let stateData = null;
+    let activeFilter = 'all';
+    const noteTimers = {};
+
+    function updateIgnoreBtn() {
+      const ignored = localStorage.getItem('pasha_ignore_visits') === '1';
+      const btn = document.getElementById('btn-ignore');
+      btn.textContent = ignored ? '✓ Мои клики не считаются' : 'Не считать мои клики';
+      btn.classList.toggle('active', ignored);
+    }
+
+    function toggleIgnoreMe() {
+      const cur = localStorage.getItem('pasha_ignore_visits') === '1';
+      localStorage.setItem('pasha_ignore_visits', cur ? '0' : '1');
+      updateIgnoreBtn();
+    }
+
+    function digitsOnly(phone) {
+      if (!phone) return '';
+      const first = phone.split('/')[0].trim();
+      let d = first.replace(/\D/g, '');
+      if (d.length === 11 && d.startsWith('8')) d = '7' + d.slice(1);
+      return d.length === 11 ? d : '';
+    }
+
+    function extractTgHandle(tg) {
+      if (!tg) return '';
+      const m = tg.match(/@([A-Za-z0-9_]{4,})/);
+      return m ? m[1] : '';
+    }
+
+    async function loadState() {
+      const res = await fetch('/api/crm/state', { credentials: 'same-origin' });
+      if (res.status === 401) {
+        document.getElementById('login-screen').style.display = 'flex';
+        return;
+      }
+      document.getElementById('login-screen').style.display = 'none';
+      stateData = await res.json();
+      const tgBtn = document.getElementById('btn-tg-test');
+      tgBtn.classList.toggle('tg-ok', stateData.tg_configured);
+      tgBtn.textContent = stateData.tg_configured ? '🔔 Тест Telegram (подключён)' : '⚠ Telegram не настроен';
+      document.getElementById('sub-info').textContent =
+        `Домен ссылок: ${window.location.origin}/<slug> · Хранилище: ${stateData.data_dir}`;
+      renderStats();
+      renderRecent();
+      renderFilters();
+      renderLeads();
+    }
+
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pw = document.getElementById('pw-input').value;
+      const r = await fetch('/api/crm/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: pw }),
+      });
+      if (r.ok) {
+        document.getElementById('login-err').textContent = '';
+        await loadState();
+      } else {
+        document.getElementById('login-err').textContent = 'Неверный пароль';
+      }
+    });
+
+    function renderStats() {
+      const leads = stateData.leads;
+      const visited = leads.filter(l => l.visits.count > 0).length;
+      const contacted = leads.filter(l => l.crm.status !== 'not_called').length;
+      const sentLink = leads.filter(l => ['sent_link', 'thinking', 'edits', 'deal'].includes(l.crm.status)).length;
+      const thinking = leads.filter(l => ['thinking', 'edits'].includes(l.crm.status)).length;
+      const deals = leads.filter(l => l.crm.status === 'deal').length;
+      document.getElementById('stats-bar').innerHTML = `
+        <div class="stat"><small>Всего в базе</small><strong>${leads.length}</strong></div>
+        <div class="stat"><small>В работе</small><strong>${contacted}</strong></div>
+        <div class="stat"><small>Отправлена ссылка</small><strong>${sentLink}</strong></div>
+        <div class="stat hot"><small>🔥 Открыли сайт</small><strong>${visited}</strong></div>
+        <div class="stat"><small>Думают / правки</small><strong>${thinking}</strong></div>
+        <div class="stat deal"><small>✅ Сделки</small><strong>${deals}</strong></div>
+      `;
+    }
+
+    function renderRecent() {
+      const list = stateData.recent_visits || [];
+      document.getElementById('recent-summary').textContent = `Лента последних посещений сайтов (${list.length})`;
+      const ul = document.getElementById('recent-list');
+      if (!list.length) {
+        ul.innerHTML = '<li>Пока переходов не зафиксировано</li>';
+        return;
+      }
+      ul.innerHTML = list.map(v => `
+        <li>
+          <span><strong>${esc(v.name)}</strong></span>
+          <span style="color:#6b635e">${esc(v.msk)} · ${esc(v.device)}</span>
+        </li>
+      `).join('');
+    }
+
+    function renderFilters() {
+      const leads = stateData.leads;
+      const counts = { all: leads.length, visited: leads.filter(l => l.visits.count > 0).length };
+      for (const s of STATUSES) counts[s.id] = leads.filter(l => l.crm.status === s.id).length;
+
+      const items = [
+        { id: 'all', label: `Все (${counts.all})` },
+        { id: 'visited', label: `🔥 Открыли сайт (${counts.visited})` },
+        ...STATUSES.map(s => ({ id: s.id, label: `${s.label} (${counts[s.id]})` })),
+      ];
+      document.getElementById('filters').innerHTML = items.map(it =>
+        `<button class="fbtn ${activeFilter === it.id ? 'active' : ''}" onclick="setFilter('${it.id}')">${it.label}</button>`
+      ).join('');
+    }
+
+    function setFilter(f) {
+      activeFilter = f;
+      renderFilters();
+      renderLeads();
+    }
+
+    function esc(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function renderLeads() {
+      const q = (document.getElementById('search-input').value || '').trim().toLowerCase();
+      const filtered = stateData.leads.filter(l => {
+        if (activeFilter === 'visited' && l.visits.count === 0) return false;
+        if (activeFilter !== 'all' && activeFilter !== 'visited' && l.crm.status !== activeFilter) return false;
+        if (q) {
+          const hay = `${l.name} ${l.phone} ${l.telegram} ${l.title}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const box = document.getElementById('leads-container');
+      if (!filtered.length) {
+        box.innerHTML = '<p style="color:#6b635e;text-align:center;padding:30px">Нет психологов по этому фильтру.</p>';
+        return;
+      }
+
+      box.innerHTML = filtered.map(l => {
+        const shortUrl = `${window.location.origin}/${l.slug}`;
+        const tgHandle = extractTgHandle(l.telegram);
+        const phDigits = digitsOnly(l.phone);
+        const waDigits = digitsOnly(l.whatsapp || l.phone);
+
+        let contactBtns = '';
+        if (tgHandle) {
+          contactBtns += `<a class="qbtn tg" href="https://t.me/${tgHandle}" target="_blank">Telegram @${esc(tgHandle)}</a>`;
+        } else if (phDigits) {
+          contactBtns += `<a class="qbtn tg" href="https://t.me/+${phDigits}" target="_blank">Telegram</a>`;
+        }
+        if (waDigits) {
+          contactBtns += `<a class="qbtn wa" href="https://wa.me/${waDigits}" target="_blank">WhatsApp</a>`;
+        }
+        if (phDigits) {
+          const firstPh = l.phone.split('/')[0].trim();
+          contactBtns += `<a class="qbtn" href="tel:+${phDigits}">📞 ${esc(firstPh)}</a>`;
+        }
+
+        const visitHtml = l.visits.count > 0
+          ? `<span class="visit-pill visited">🟢 Открыл: ${l.visits.count} раз · ${esc(l.visits.last_msk)} (${esc(l.visits.last_device)})</span>`
+          : `<span class="visit-pill none">⚪ Пока не открывал</span>`;
+
+        const statusBtns = STATUSES.map(s => `
+          <button class="sbtn ${l.crm.status === s.id ? 'active' : ''}" data-st="${s.id}"
+            onclick="setStatus('${l.slug}', '${s.id}')">${s.label}</button>
+        `).join('');
+
+        return `
+          <article class="lead-card ${l.visits.count > 0 ? 'has-visits' : ''} ${l.crm.status === 'deal' ? 'is-deal' : ''}" id="card-${l.slug}">
+            <div class="lead-top">
+              <img class="avatar" src="/generated/${l.slug}/hero.jpg" alt="${esc(l.name)}" loading="lazy">
+              <div>
+                <div class="lead-title-row">
+                  <span class="num">#${String(l.id).padStart(2, '0')}</span>
+                  <span class="src-badge">${esc(l.source_group)}</span>
+                  <h3 class="lead-name">${esc(l.name)}</h3>
+                </div>
+                <p class="lead-meta">${esc(l.title)} · <strong>${esc(l.price_details)}</strong></p>
+                <p class="lead-angle">💡 ${esc(l.sales_angle)}</p>
+              </div>
+              <div class="visit-wrap">${visitHtml}</div>
+            </div>
+
+            <div class="quick-actions">
+              <button class="qbtn copy" onclick="copyLink('${shortUrl}', this)">📋 Скопировать ссылку</button>
+              <a class="qbtn" href="/${l.slug}?preview=1" target="_blank">👁 Открыть сайт</a>
+              ${contactBtns}
+            </div>
+
+            <div class="status-row">${statusBtns}</div>
+
+            <div class="note-row">
+              <input class="note-input" type="text" value="${esc(l.crm.note || '')}"
+                placeholder="Короткая заметка по разговору (сохраняется автоматически)…"
+                oninput="scheduleSave('${l.slug}', this.value, null)">
+              <input class="cb-input" type="text" value="${esc(l.crm.callback_at || '')}"
+                placeholder="Перезвонить (напр. Пн 14:00)"
+                oninput="scheduleSave('${l.slug}', null, this.value)">
+              <span class="save-ind" id="save-${l.slug}">${l.crm.updated_at ? 'Обн. ' + esc(l.crm.updated_at) : ''}</span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function copyLink(url, btn) {
+      try {
+        await navigator.clipboard.writeText(url);
+        const orig = btn.textContent;
+        btn.textContent = '✓ Скопировано!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      } catch {
+        prompt('Скопируйте ссылку:', url);
+      }
+    }
+
+    async function setStatus(slug, status) {
+      const lead = stateData.leads.find(l => l.slug === slug);
+      if (!lead) return;
+      lead.crm.status = status;
+      renderStats();
+      renderFilters();
+      renderLeads();
+      const r = await fetch('/api/crm/update', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug, status }),
+      });
+      if (r.ok) {
+        const ind = document.getElementById(`save-${slug}`);
+        if (ind) ind.textContent = 'Сохранено ✓';
+      }
+    }
+
+    function scheduleSave(slug, note, callbackAt) {
+      const lead = stateData.leads.find(l => l.slug === slug);
+      if (!lead) return;
+      if (note !== null) lead.crm.note = note;
+      if (callbackAt !== null) lead.crm.callback_at = callbackAt;
+      const ind = document.getElementById(`save-${slug}`);
+      if (ind) ind.textContent = 'Сохраняю…';
+      clearTimeout(noteTimers[slug]);
+      noteTimers[slug] = setTimeout(async () => {
+        const r = await fetch('/api/crm/update', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ slug, note: lead.crm.note, callback_at: lead.crm.callback_at }),
+        });
+        if (r.ok && ind) ind.textContent = 'Сохранено ✓';
+      }, 650);
+    }
+
+    async function testTelegram() {
+      const r = await fetch('/api/crm/test-tg', { method: 'POST' });
+      const data = await r.json();
+      if (r.ok) {
+        alert('Тестовое уведомление отправлено в Telegram!');
+      } else {
+        alert('Не удалось отправить: ' + (data.reason || 'проверьте TG_BOT_TOKEN и TG_CHAT_ID в Railway Variables'));
+      }
+    }
+
+    updateIgnoreBtn();
+    loadState();
+    setInterval(() => { if (!document.hidden && stateData) loadState(); }, 30000);
+  </script>
+</body>
+</html>

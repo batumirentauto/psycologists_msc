@@ -171,8 +171,8 @@ def render_page(c, lead):
   <meta property="og:title" content="{esc(c["page_title"])}">
   <meta property="og:description" content="{esc(c["meta_description"])}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../../generated/{slug}/hero.jpg">
-  <link rel="stylesheet" href="../shared/styles.css?v=3">
+  <meta property="og:image" content="/generated/{slug}/hero.jpg">
+  <link rel="stylesheet" href="/sites/shared/styles.css?v=3">
 </head>
 <body>
   <header class="nav">
@@ -196,7 +196,7 @@ def render_page(c, lead):
     <section class="hero">
       <div class="hero-bg">
         <picture>
-          <img src="../../generated/{slug}/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="{esc(lead["name"])}">
+          <img src="/generated/{slug}/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="{esc(lead["name"])}">
         </picture>
       </div>
       <div class="wrap">
@@ -300,7 +300,7 @@ def render_page(c, lead):
     <section class="trust feature-auto" id="principles">
       <div class="trust-grid">
         <div class="trust-image">
-          <img src="../../generated/{slug}/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="{esc(lead["name"])} — принципы работы">
+          <img src="/generated/{slug}/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="{esc(lead["name"])} — принципы работы">
         </div>
         <div class="trust-copy reveal">
           <div class="eyebrow">{esc(pr["eyebrow"])}</div>
@@ -316,7 +316,7 @@ def render_page(c, lead):
     <section aria-labelledby="author-principle" class="portrait-band feature-auto">
       <h2 class="sr-only" id="author-principle">{esc(lead["name"])}</h2>
       <div class="photo">
-        <img alt="{esc(lead["name"])}" decoding="async" height="1248" loading="lazy" src="../../generated/{slug}/quote.jpg" width="832">
+        <img alt="{esc(lead["name"])}" decoding="async" height="1248" loading="lazy" src="/generated/{slug}/quote.jpg" width="832">
       </div>
       <div class="wrap">
         <div class="portrait-copy reveal">
@@ -467,6 +467,24 @@ def render_page(c, lead):
       formStatus.className = 'form-status success';
     }});
   </script>
+  <script>
+  (function() {{
+    try {{
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === '1' || localStorage.getItem('pasha_ignore_visits') === '1') return;
+      var slug = {json.dumps(slug)};
+      var k = 'psy_v_' + slug;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      var payload = JSON.stringify({{ slug: slug, path: window.location.pathname }});
+      if (navigator.sendBeacon) {{
+        navigator.sendBeacon('/api/visit', new Blob([payload], {{ type: 'application/json' }}));
+      }} else {{
+        fetch('/api/visit', {{ method: 'POST', headers: {{ 'Content-Type': 'application/json' }}, body: payload, keepalive: true }}).catch(function(){{}});
+      }}
+    }} catch(e) {{}}
+  }})();
+  </script>
 </body>
 </html>'''
 
@@ -479,8 +497,8 @@ for c in all_content:
     (out_dir / "index.html").write_text(render_page(c, lead), encoding="utf-8")
     ch_badge = f'<span class="pill tg">Канал {esc(c["publications"]["channel_invite"]["handle"])}</span>' if c["publications"].get("channel_invite", {}).get("show") else ""
     index_cards.append(f'''
-      <a class="card" href="{slug}/index.html">
-        <div class="thumb"><img src="../generated/{slug}/hero.jpg" alt="{esc(lead["name"])}" loading="lazy"></div>
+      <a class="card" href="/{slug}">
+        <div class="thumb"><img src="/generated/{slug}/hero.jpg" alt="{esc(lead["name"])}" loading="lazy"></div>
         <div class="body">
           <div class="top">
             <span class="num">#{lead["id"]:02d}</span>

@@ -47,7 +47,7 @@ for l in leads:
 
     # 5. Check local image paths exist and MD5 unique across all 20 sites
     for src in re.findall(r'src="([^"]+\.(?:jpg|jpeg|png|webp))"', html_txt):
-        img_path = (page_path.parent / src).resolve()
+        img_path = (BASE / src.lstrip("/")).resolve() if src.startswith("/") else (page_path.parent / src).resolve()
         if not img_path.exists():
             errors.append(f"[{slug}] Broken image path: {src}")
         else:

@@ -10,8 +10,8 @@
   <meta property="og:title" content="Алёна Блищенко — клинический психолог, КПТ- и гештальт-терапевт в Москве, стаж 25+ лет">
   <meta property="og:description" content="Алёна Блищенко — клинический психолог, КПТ- и гештальт-терапевт, действительный член ОППЛ, опыт более 25 лет. Тревога, ипохондрия, семейные кризисы. Москва от 5 500 ₽ и онлайн от 3 000 ₽.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="../../generated/alena-blischenko/hero.jpg">
-  <link rel="stylesheet" href="../shared/styles.css?v=3">
+  <meta property="og:image" content="/generated/alena-blischenko/hero.jpg">
+  <link rel="stylesheet" href="/sites/shared/styles.css?v=3">
 </head>
 <body>
   <header class="nav">
@@ -35,7 +35,7 @@
     <section class="hero">
       <div class="hero-bg">
         <picture>
-          <img src="../../generated/alena-blischenko/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="Блищенко Алёна Викторовна">
+          <img src="/generated/alena-blischenko/hero.jpg" width="1248" height="832" fetchpriority="high" decoding="async" alt="Блищенко Алёна Викторовна">
         </picture>
       </div>
       <div class="wrap">
@@ -158,7 +158,7 @@
     <section class="trust feature-auto" id="principles">
       <div class="trust-grid">
         <div class="trust-image">
-          <img src="../../generated/alena-blischenko/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Блищенко Алёна Викторовна — принципы работы">
+          <img src="/generated/alena-blischenko/standing.jpg" width="864" height="1152" loading="lazy" decoding="async" alt="Блищенко Алёна Викторовна — принципы работы">
         </div>
         <div class="trust-copy reveal">
           <div class="eyebrow">Профессиональное кредо</div>
@@ -177,7 +177,7 @@
     <section aria-labelledby="author-principle" class="portrait-band feature-auto">
       <h2 class="sr-only" id="author-principle">Блищенко Алёна Викторовна</h2>
       <div class="photo">
-        <img alt="Блищенко Алёна Викторовна" decoding="async" height="1248" loading="lazy" src="../../generated/alena-blischenko/quote.jpg" width="832">
+        <img alt="Блищенко Алёна Викторовна" decoding="async" height="1248" loading="lazy" src="/generated/alena-blischenko/quote.jpg" width="832">
       </div>
       <div class="wrap">
         <div class="portrait-copy reveal">
@@ -343,6 +343,24 @@
       formStatus.textContent = "Спасибо, ваша заявка отправлена. Алёна Викторовна свяжется с вами в ближайшее время для согласования даты и формата приёма.";
       formStatus.className = 'form-status success';
     });
+  </script>
+  <script>
+  (function() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('preview') === '1' || localStorage.getItem('pasha_ignore_visits') === '1') return;
+      var slug = "alena-blischenko";
+      var k = 'psy_v_' + slug;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, '1');
+      var payload = JSON.stringify({ slug: slug, path: window.location.pathname });
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon('/api/visit', new Blob([payload], { type: 'application/json' }));
+      } else {
+        fetch('/api/visit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: payload, keepalive: true }).catch(function(){});
+      }
+    } catch(e) {}
+  })();
   </script>
 </body>
 </html>
