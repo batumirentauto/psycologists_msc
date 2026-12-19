@@ -1,0 +1,12 @@
+.git
+.gitignore
+.nojekyll
+*.py
+*.csv
+*.json
+sites/*.json
+qa_photos
+raw_facts
+reference_salam_ru.html
+__pycache__
+.DS_Store
