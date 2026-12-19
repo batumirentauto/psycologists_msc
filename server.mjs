@@ -180,6 +180,73 @@ function computeVisitStats() {
   return stats;
 }
 
+const ONLY_RU_VISITS = String(process.env.ONLY_RU_VISITS || 'true').toLowerCase() !== 'false';
+const ipGeoCache = new Map(); // ip -> { countryCode, city, exp }
+
+function isPrivateIp(ip) {
+  if (!ip) return true;
+  const clean = ip.replace(/^::ffff:/, '');
+  return (
+    clean === '127.0.0.1' ||
+    clean === '::1' ||
+    clean === 'localhost' ||
+    clean.startsWith('10.') ||
+    clean.startsWith('192.168.') ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(clean)
+  );
+}
+
+async function lookupGeo(ip, req) {
+  const hdrCountry = String(req.headers['cf-ipcountry'] || req.headers['x-country-code'] || '').trim().toUpperCase();
+  if (hdrCountry && hdrCountry.length === 2) {
+    return { countryCode: hdrCountry, city: '' };
+  }
+  const cleanIp = String(ip || '').replace(/^::ffff:/, '').trim();
+  if (isPrivateIp(cleanIp)) {
+    return { countryCode: 'LOCAL', city: '' };
+  }
+  const cached = ipGeoCache.get(cleanIp);
+  if (cached && cached.exp > Date.now()) {
+    return cached;
+  }
+  let result = { countryCode: 'UNKNOWN', city: '' };
+  try {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), 2500);
+    const r = await fetch(`http://ip-api.com/json/${encodeURIComponent(cleanIp)}?fields=status,countryCode,city&lang=ru`, { signal: ctrl.signal });
+    clearTimeout(t);
+    if (r.ok) {
+      const j = await r.json();
+      if (j && j.status === 'success' && j.countryCode) {
+        result = { countryCode: String(j.countryCode).toUpperCase(), city: String(j.city || '') };
+      }
+    }
+  } catch {}
+
+  if (result.countryCode === 'UNKNOWN') {
+    try {
+      const ctrl = new AbortController();
+      const t = setTimeout(() => ctrl.abort(), 2500);
+      const r = await fetch(`https://ipwho.is/${encodeURIComponent(cleanIp)}`, { signal: ctrl.signal });
+      clearTimeout(t);
+      if (r.ok) {
+        const j = await r.json();
+        if (j && j.success && j.country_code) {
+          result = { countryCode: String(j.country_code).toUpperCase(), city: String(j.city || '') };
+        }
+      }
+    } catch {}
+  }
+
+  const entry = { ...result, exp: Date.now() + 24 * 60 * 60 * 1000 };
+  ipGeoCache.set(cleanIp, entry);
+  if (ipGeoCache.size > 2000) {
+    const firstKey = ipGeoCache.keys().next().value;
+    ipGeoCache.delete(firstKey);
+  }
+  return entry;
+}
+
 const server = http.createServer(async (req, res) => {
   const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
   let pathname = decodeURIComponent(urlObj.pathname);
@@ -194,7 +261,12 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { ok: true, ignored: true });
     }
     const ip = getClientIp(req);
+    const geo = await lookupGeo(ip, req);
+    if (ONLY_RU_VISITS && geo.countryCode !== 'RU') {
+      return sendJson(res, 200, { ok: true, ignored: true, reason: 'non_ru', country: geo.countryCode });
+    }
     const device = body.device || detectDevice(ua);
+    const city = geo.city || 'Россия';
     const now = new Date();
     const msk = moscowTime(now);
     const entry = {
@@ -203,6 +275,8 @@ const server = http.createServer(async (req, res) => {
       ts: now.toISOString(),
       msk,
       device,
+      city,
+      country: geo.countryCode,
       ip,
     };
     visitsLog.push(entry);
@@ -215,12 +289,13 @@ const server = http.createServer(async (req, res) => {
     const lastNotified = recentNotify.get(dedupKey) || 0;
     if (Date.now() - lastNotified > 5 * 60 * 1000) {
       recentNotify.set(dedupKey, Date.now());
-      const host = req.headers['x-forwarded-host'] || req.headers.host || 'psychologistsmsc-production.up.railway.app';
+      const host = req.headers['x-forwarded-host'] || req.headers.host || 'psycologistsmsc-production.up.railway.app';
       const proto = req.headers['x-forwarded-proto'] || 'https';
       const msg = [
         `🔥 <b>Открыт сайт психолога (Москва)</b>`,
         ``,
         `👤 <b>${lead.name}</b> (#${String(lead.id).padStart(2, '0')})`,
+        `📍 Гео: <b>${city} (${geo.countryCode})</b>`,
         `📱 Устройство: <b>${device}</b>`,
         `🕒 Время (МСК): <b>${msk}</b>`,
         `👁 Визитов всего: <b>${totalForSlug}</b>`,
@@ -228,7 +303,7 @@ const server = http.createServer(async (req, res) => {
       ].join('\n');
       sendTelegram(msg).catch(() => {});
     }
-    return sendJson(res, 200, { ok: true, count: totalForSlug });
+    return sendJson(res, 200, { ok: true, count: totalForSlug, city, country: geo.countryCode });
   }
 
   // --- Healthcheck ---
@@ -292,6 +367,15 @@ const server = http.createServer(async (req, res) => {
     };
     writeJson(STATE_FILE, crmState);
     return sendJson(res, 200, { ok: true, crm: crmState[slug] });
+  }
+
+  // --- API: Clear Visits Log ---
+  if (req.method === 'POST' && pathname === '/api/crm/clear-visits') {
+    if (!checkAuth(req)) return sendJson(res, 401, { ok: false, error: 'Unauthorized' });
+    visitsLog = [];
+    recentNotify.clear();
+    writeJson(VISITS_FILE, visitsLog);
+    return sendJson(res, 200, { ok: true });
   }
 
   // --- API: Test Telegram ---

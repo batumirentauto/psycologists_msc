@@ -354,6 +354,7 @@
       <div class="head-actions">
         <button class="hbtn" id="btn-ignore" onclick="toggleIgnoreMe()">Мои клики: считаются</button>
         <button class="hbtn" id="btn-tg-test" onclick="testTelegram()">Тест Telegram</button>
+        <button class="hbtn" onclick="clearVisits()">Очистить визиты</button>
         <button class="hbtn" onclick="loadState()">↻ Обновить</button>
         <a class="hbtn" href="/sites/index.html" target="_blank" style="text-decoration:none">Витрина сайтов</a>
       </div>
@@ -431,7 +432,7 @@
       tgBtn.classList.toggle('tg-ok', stateData.tg_configured);
       tgBtn.textContent = stateData.tg_configured ? '🔔 Тест Telegram (подключён)' : '⚠ Telegram не настроен';
       document.getElementById('sub-info').textContent =
-        `Домен ссылок: ${window.location.origin}/<slug> · Хранилище: ${stateData.data_dir}`;
+        `Домен ссылок: ${window.location.origin}/<slug> · Учёт визитов: только РФ (RU) · Хранилище: ${stateData.data_dir}`;
       renderStats();
       renderRecent();
       renderFilters();
@@ -482,7 +483,7 @@
       ul.innerHTML = list.map(v => `
         <li>
           <span><strong>${esc(v.name)}</strong></span>
-          <span style="color:#6b635e">${esc(v.msk)} · ${esc(v.device)}</span>
+          <span style="color:#6b635e">${esc(v.msk)} · ${esc(v.city ? v.city + ' · ' : '')}${esc(v.device)}</span>
         </li>
       `).join('');
     }
@@ -642,6 +643,12 @@
         });
         if (r.ok && ind) ind.textContent = 'Сохранено ✓';
       }, 650);
+    }
+
+    async function clearVisits() {
+      if (!confirm('Очистить всю историю визитов (тестовые открытия)? Статусы и заметки не затронутся.')) return;
+      const r = await fetch('/api/crm/clear-visits', { method: 'POST', credentials: 'same-origin' });
+      if (r.ok) await loadState();
     }
 
     async function testTelegram() {
