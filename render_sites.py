@@ -172,12 +172,15 @@ def render_page(c, lead):
   <meta property="og:description" content="{esc(c["meta_description"])}">
   <meta property="og:type" content="website">
   <meta property="og:image" content="../../generated/{slug}/hero.jpg">
-  <link rel="stylesheet" href="../shared/styles.css?v=2">
+  <link rel="stylesheet" href="../shared/styles.css?v=3">
 </head>
 <body>
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="#top" aria-label="{esc(c["brand_short"])}">{esc(c["brand_short"])}</a>
+      <a class="brand" href="#top" aria-label="{esc(c["brand_short"])} — {esc(c.get("brand_role", "Психолог"))}">
+        <span class="brand-name">{esc(c["brand_short"])}</span>
+        <span class="brand-role">{esc(c.get("brand_role", "Психолог · Москва"))}</span>
+      </a>
       <nav class="links" aria-label="Навигация по сайту">
         <a href="#about">Подход</a>
         <a href="#scenarios">Запросы</a>
