@@ -7,18 +7,13 @@ SITES = BASE / "sites"
 enriched = json.loads((BASE / "psychologists_enriched_20.json").read_text(encoding="utf-8"))
 lead_map = {l["slug"]: l for l in enriched["leads"]}
 
-content_files = [
-    SITES / "content_01_05.json",
-    SITES / "content_06_10.json",
-    SITES / "content_11_15.json",
-    SITES / "content_16_20.json",
-]
+content_files = sorted(SITES.glob("content_*.json"))
 
 all_content = []
 for cf in content_files:
     all_content.extend(json.loads(cf.read_text(encoding="utf-8")))
 
-assert len(all_content) == 20, f"Expected 20 content objects, got {len(all_content)}"
+assert len(all_content) == len(lead_map), f"Expected {len(lead_map)} content objects, got {len(all_content)}"
 
 def esc(s):
     return html.escape(str(s or ""), quote=True)
