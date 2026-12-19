@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Сверка студийных портретов — 20 московских психологов (MiaTell)</title>
+  <style>
+    :root {
+      --bg: #f6f3ef;
+      --surface: #ffffff;
+      --burgundy: #73162b;
+      --ink: #1c1917;
+      --muted: #6b635e;
+      --border: #e5ded7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+    .wrap { max-width: 1480px; margin: 0 auto; }
+    .head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 { margin: 0; font-size: 1.25rem; color: var(--burgundy); }
+    .subtitle { margin: 2px 0 0; font-size: .88rem; color: var(--muted); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filters button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: .85rem;
+      cursor: pointer;
+      transition: .15s;
+    }
+    .filters button.active, .filters button:hover {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+    main { padding: 24px; }
+    .ref-strip {
+      background: #231216;
+      color: #f7f2ee;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+    .ref-strip h3 { margin: 0 0 12px; font-size: .95rem; font-weight: 600; color: #f2cfd7; }
+    .ref-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .ref-grid img {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #14090c;
+      border-radius: 10px;
+      cursor: zoom-in;
+    }
+    .psy-row {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,.03);
+    }
+    .psy-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .psy-head h2 {
+      display: inline;
+      margin: 0 0 0 6px;
+      font-size: 1.12rem;
+    }
+    .badge-num {
+      display: inline-block;
+      background: var(--burgundy);
+      color: #fff;
+      font-weight: 700;
+      font-size: .78rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+    .badge-src {
+      display: inline-block;
+      background: #f1e6e9;
+      color: var(--burgundy);
+      font-weight: 600;
+      font-size: .76rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-left: 4px;
+    }
+    .psy-meta { margin: 6px 0 0; font-size: .86rem; color: var(--muted); }
+    .psy-contact { font-size: .84rem; color: var(--muted); background: var(--bg); padding: 6px 12px; border-radius: 8px; }
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .photo-card {
+      margin: 0;
+      background: #faf8f6;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+    .photo-card.orig {
+      background: #fdf6f7;
+      border-color: #e6c5cd;
+    }
+    .photo-card figcaption {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+    .photo-card.orig figcaption { color: var(--burgundy); }
+    .img-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 300px;
+      background: #f0ece7;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      cursor: zoom-in;
+      transition: transform .18s ease;
+    }
+    .img-wrap img:hover { transform: scale(1.02); }
+    .img-wrap img.orig-thumb {
+      position: absolute;
+      right: 6px;
+      bottom: 6px;
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,.25);
+    }
+    #lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,10,12,.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 100;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    #lightbox.open { display: flex; }
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 84vh;
+      border-radius: 10px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.5);
+    }
+    #lightbox p { color: #f5ecee; margin-top: 12px; font-size: .95rem; }
+    @media (max-width: 1100px) {
+      .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .photo-grid, .ref-grid { grid-template-columns: 1fr; }
+      main { padding: 14px; }
+      .img-wrap { height: 260px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap head-row">
+      <div>
+        <h1>Сверка студийных фото (MiaTell) — 20 московских психологов</h1>
+        <p class="subtitle">Исходный портрет + 3 сгенерированных фото (Hero, Standing, Quote). Клик по любому фото — крупный просмотр.</p>
+      </div>
+      <div class="filters">
+        <button class="active" onclick="filterGroup('all', this)">Все (20)</button>
+        <button onclick="filterGroup('b17.ru', this)">b17.ru (10)</button>
+        <button onclick="filterGroup('Яндекс Карты', this)">Яндекс Карты (5)</button>
+        <button onclick="filterGroup('Telegram', this)">Telegram (5)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="ref-strip">
+      <h3>Эталон стиля MiaTell (интерьер, кубы, бордовый пиджак, позы):</h3>
+      <div class="ref-grid">
+        <img src="ref_miatell/hero.jpg" alt="Эталон Hero" onclick="openLightbox(this.src, this.alt)">
+        <img src="ref_miatell/standing.jpg" alt="Эталон Standing" onclick="openLightbox(this.src, this.alt)">
+        <img src="ref_miatell/quote.jpg" alt="Эталон Quote" onclick="openLightbox(this.src, this.alt)">
+      </div>
+    </section>
+
+    
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#01</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Ляпкало Дарья Викторовна</h2>
+          <p class="psy-meta">Практический психолог, системный семейный терапевт, супервизор · <strong>Личный приём: от 8 000 ₽ | Онлайн: от 3 000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: @Daria_lyapkalo · Тел: +7 (952) 246-08-60</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/daria-lyapkalo/b17_1.jpg" alt="#01 Ляпкало Дарья Викторовна — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/daria-lyapkalo/hero.jpg" alt="#01 Ляпкало Дарья Викторовна — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/daria-lyapkalo/standing.jpg" alt="#01 Ляпкало Дарья Викторовна — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/daria-lyapkalo/quote.jpg" alt="#01 Ляпкало Дарья Викторовна — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#02</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Лобанова Юлия Александровна</h2>
+          <p class="psy-meta">Клинический и интегративный психолог, преподаватель МИП · <strong>Личный приём в Москве: 7000 ₽ | Онлайн-консультация: 7000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">Тел: +7 (926) 366-59-84</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/yulia-lobanova/b17_1.jpg" alt="#02 Лобанова Юлия Александровна — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            <img class="orig-thumb" src="assets/yulia-lobanova/taplink_1.jpg" alt="Доп. фото Лобанова Юлия Александровна" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/yulia-lobanova/hero.jpg" alt="#02 Лобанова Юлия Александровна — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/yulia-lobanova/standing.jpg" alt="#02 Лобанова Юлия Александровна — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/yulia-lobanova/quote.jpg" alt="#02 Лобанова Юлия Александровна — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#03</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Бычкова Анна Ивановна</h2>
+          <p class="psy-meta">КПТ-психолог, карьерный коуч, ex-HRD в IT · <strong>Личный приём в Москве: 7 000 ₽ | Онлайн: от 3 000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: @AnnaBcareer</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/anna-bychkova/b17_1.jpg" alt="#03 Бычкова Анна Ивановна — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anna-bychkova/hero.jpg" alt="#03 Бычкова Анна Ивановна — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anna-bychkova/standing.jpg" alt="#03 Бычкова Анна Ивановна — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anna-bychkova/quote.jpg" alt="#03 Бычкова Анна Ивановна — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#04</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Кричевский Сергей Анатольевич</h2>
+          <p class="psy-meta">Психолог, семейный психолог, сексолог, член ОППЛ · <strong>Личный приём в Москве: 4500 ₽ | Онлайн-консультация: от 1000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: @Krichevskiy_S · Тел: +7 (920) 017-63-55</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/sergey-krichevskiy/b17_1.jpg" alt="#04 Кричевский Сергей Анатольевич — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            <img class="orig-thumb" src="assets/sergey-krichevskiy/b17_2.jpg" alt="Доп. фото Кричевский Сергей Анатольевич" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/sergey-krichevskiy/hero.jpg" alt="#04 Кричевский Сергей Анатольевич — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/sergey-krichevskiy/standing.jpg" alt="#04 Кричевский Сергей Анатольевич — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/sergey-krichevskiy/quote.jpg" alt="#04 Кричевский Сергей Анатольевич — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#05</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Ястребов Антон Игоревич</h2>
+          <p class="psy-meta">Психолог для предпринимателей и руководителей, КПТ-терапевт · <strong>Личный приём в Москве: 6000 ₽ | Онлайн-консультация: от 3000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: по номеру +7 (926) 040-33-66 / в профиле b17 · Тел: +7 (926) 040-33-66</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/anton-yastrebov/b17_1.jpg" alt="#05 Ястребов Антон Игоревич — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anton-yastrebov/hero.jpg" alt="#05 Ястребов Антон Игоревич — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anton-yastrebov/standing.jpg" alt="#05 Ястребов Антон Игоревич — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anton-yastrebov/quote.jpg" alt="#05 Ястребов Антон Игоревич — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#06</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Сурков Олег Владимирович</h2>
+          <p class="psy-meta">Психолог (МГУ), специалист по краткосрочной стратегической терапии · <strong>Личный приём в Москве: от 6000 ₽ | Онлайн-консультация: от 3500 ₽</strong></p>
+        </div>
+        <div class="psy-contact">Тел: +7 (905) 793-22-37</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/oleg-surkov/b17_1.jpg" alt="#06 Сурков Олег Владимирович — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/oleg-surkov/hero.jpg" alt="#06 Сурков Олег Владимирович — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/oleg-surkov/standing.jpg" alt="#06 Сурков Олег Владимирович — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/oleg-surkov/quote.jpg" alt="#06 Сурков Олег Владимирович — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#07</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Перекрестова Валерия Александровна</h2>
+          <p class="psy-meta">Клинический психолог, системный семейный терапевт, сексолог · <strong>Личный приём в Москве: от 3500 ₽ (85 мин — 6000 ₽) | Онлайн: от 3500 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: ссылка на Telegram в профиле b17.ru/perekrestova_valeriia/ · Тел: +7 (966) 325-74-54</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/valeria-perekrestova/b17_1.jpg" alt="#07 Перекрестова Валерия Александровна — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/valeria-perekrestova/hero.jpg" alt="#07 Перекрестова Валерия Александровна — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/valeria-perekrestova/standing.jpg" alt="#07 Перекрестова Валерия Александровна — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/valeria-perekrestova/quote.jpg" alt="#07 Перекрестова Валерия Александровна — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#08</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Блищенко Алёна Викторовна</h2>
+          <p class="psy-meta">Клинический психолог, КПТ- и гештальт-терапевт, действительный член ОППЛ · <strong>Личный приём в Москве: от 5500 ₽ | Онлайн-консультация: от 3000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: по номеру +7 (985) 665-82-54 · Тел: +7 (985) 665-82-54</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/alena-blischenko/b17_1.jpg" alt="#08 Блищенко Алёна Викторовна — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/alena-blischenko/hero.jpg" alt="#08 Блищенко Алёна Викторовна — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/alena-blischenko/standing.jpg" alt="#08 Блищенко Алёна Викторовна — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/alena-blischenko/quote.jpg" alt="#08 Блищенко Алёна Викторовна — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#09</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Ипатова Елена</h2>
+          <p class="psy-meta">Психолог, гештальт-терапевт, семейный консультант, травма-терапевт · <strong>Личный приём в Москве: 5000 ₽ | Онлайн-консультация: 4000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: по номеру +7 (909) 928-07-70 · Тел: +7 (909) 928-07-70</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/elena-ipatova/b17_1.jpg" alt="#09 Ипатова Елена — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/elena-ipatova/hero.jpg" alt="#09 Ипатова Елена — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/elena-ipatova/standing.jpg" alt="#09 Ипатова Елена — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/elena-ipatova/quote.jpg" alt="#09 Ипатова Елена — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="b17.ru">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#10</span>
+          <span class="badge-src">b17.ru</span>
+          <h2>Егорова Татьяна Евгеньевна</h2>
+          <p class="psy-meta">Психолог 1-й квалификационной категории, гештальт- и травматерапевт · <strong>Личный приём в Москве: 5000 ₽ | Онлайн-консультация: 4500 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: контакты в профиле b17.ru/egorova_tatyana_evgenyevna/</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/tatyana-egorova/b17_1.jpg" alt="#10 Егорова Татьяна Евгеньевна — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/tatyana-egorova/hero.jpg" alt="#10 Егорова Татьяна Евгеньевна — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/tatyana-egorova/standing.jpg" alt="#10 Егорова Татьяна Евгеньевна — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/tatyana-egorova/quote.jpg" alt="#10 Егорова Татьяна Евгеньевна — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Яндекс Карты">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#11</span>
+          <span class="badge-src">Яндекс Карты</span>
+          <h2>Кожевникова Анастасия Владимировна</h2>
+          <p class="psy-meta">Психолог, психоаналитический терапевт, нейропсихолог, коуч · <strong>Личный приём в Москве: 15000 ₽ | Онлайн-консультация: 6000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: контакты в карточке Яндекс Карт и b17.ru/user_1317258/</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/anastasia-kozhevnikova/b17_1.jpg" alt="#11 Кожевникова Анастасия Владимировна — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anastasia-kozhevnikova/hero.jpg" alt="#11 Кожевникова Анастасия Владимировна — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anastasia-kozhevnikova/standing.jpg" alt="#11 Кожевникова Анастасия Владимировна — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anastasia-kozhevnikova/quote.jpg" alt="#11 Кожевникова Анастасия Владимировна — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Яндекс Карты">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#12</span>
+          <span class="badge-src">Яндекс Карты</span>
+          <h2>Мохова Анна Евгеньевна</h2>
+          <p class="psy-meta">Психоаналитический психолог, ТФП-терапевт, группаналитик, супервизор, член РПО · <strong>Онлайн и очно: 7 000 ₽ (50 мин) | Парная: 9 000 ₽ (50 мин) | Супервизия: 5 000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: по номеру +7 (926) 383-00-97 / каналы @vnukiFreida, @analiziruyto · Тел: +7 (926) 383-00-97</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/anna-mokhova/b17_1.jpg" alt="#12 Мохова Анна Евгеньевна — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            <img class="orig-thumb" src="assets/anna-mokhova/b17_2.jpg" alt="Доп. фото Мохова Анна Евгеньевна" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anna-mokhova/hero.jpg" alt="#12 Мохова Анна Евгеньевна — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anna-mokhova/standing.jpg" alt="#12 Мохова Анна Евгеньевна — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anna-mokhova/quote.jpg" alt="#12 Мохова Анна Евгеньевна — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Яндекс Карты">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#13</span>
+          <span class="badge-src">Яндекс Карты</span>
+          <h2>Агапова Ирина</h2>
+          <p class="psy-meta">Кризисный психолог, EMDR/ЭОТ-терапевт, сексолог, супервизор · <strong>Личный приём в Москве: 7000 ₽ | Онлайн-консультация: от 7000 ₽ (принимает EUR/USD)</strong></p>
+        </div>
+        <div class="psy-contact">TG: по номеру +7 (916) 500-68-29 · Тел: +7 (916) 500-68-29 / +7 (977) 709-22-80</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/irina-agapova/b17_1.jpg" alt="#13 Агапова Ирина — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/irina-agapova/hero.jpg" alt="#13 Агапова Ирина — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/irina-agapova/standing.jpg" alt="#13 Агапова Ирина — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/irina-agapova/quote.jpg" alt="#13 Агапова Ирина — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Яндекс Карты">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#14</span>
+          <span class="badge-src">Яндекс Карты</span>
+          <h2>Новоженин Андрей Юрьевич</h2>
+          <p class="psy-meta">Психолог-консультант, конфликтолог, медиатор · <strong>Личный приём в Москве: 5 000 ₽ | Онлайн: от 5 000 ₽ (семейные/медиация до 20 000 ₽)</strong></p>
+        </div>
+        <div class="psy-contact">TG: @Mediator72 · Тел: +7 (925) 575-12-14</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/andrey-novozhenin/b17_1.jpg" alt="#14 Новоженин Андрей Юрьевич — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/andrey-novozhenin/hero.jpg" alt="#14 Новоженин Андрей Юрьевич — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/andrey-novozhenin/standing.jpg" alt="#14 Новоженин Андрей Юрьевич — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/andrey-novozhenin/quote.jpg" alt="#14 Новоженин Андрей Юрьевич — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Яндекс Карты">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#15</span>
+          <span class="badge-src">Яндекс Карты</span>
+          <h2>Хома Сергей</h2>
+          <p class="psy-meta">Практикующий психолог (очно в Москве и онлайн) · <strong>5 000 ₽ (стандартная сессия, 50 мин; первичная — 3 000 ₽)</strong></p>
+        </div>
+        <div class="psy-contact">TG: по номеру +7 (985) 341-05-00 · Тел: +7 (985) 341-05-00</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/sergey-khoma/ya_2_banner.jpg" alt="#15 Хома Сергей — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            <img class="orig-thumb" src="assets/sergey-khoma/ya_1_portrait.jpg" alt="Доп. фото Хома Сергей" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/sergey-khoma/hero.jpg" alt="#15 Хома Сергей — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/sergey-khoma/standing.jpg" alt="#15 Хома Сергей — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/sergey-khoma/quote.jpg" alt="#15 Хома Сергей — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Telegram">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#16</span>
+          <span class="badge-src">Telegram</span>
+          <h2>Митрофанова Мария</h2>
+          <p class="psy-meta">Семейный психолог, системный и ЭФТ-терапевт, магистр психологии · <strong>6 000 ₽ индивидуальная / 8 000 ₽ парная</strong></p>
+        </div>
+        <div class="psy-contact">TG: @mitrofanova_masha</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/maria-mitrofanova/tg_og_masha_mitrofanova.jpg" alt="#16 Митрофанова Мария — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            <img class="orig-thumb" src="assets/maria-mitrofanova/tg_og_mitrofanova_masha.jpg" alt="Доп. фото Митрофанова Мария" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/maria-mitrofanova/hero.jpg" alt="#16 Митрофанова Мария — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/maria-mitrofanova/standing.jpg" alt="#16 Митрофанова Мария — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/maria-mitrofanova/quote.jpg" alt="#16 Митрофанова Мария — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Telegram">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#17</span>
+          <span class="badge-src">Telegram</span>
+          <h2>Дубровина Ксения Александровна</h2>
+          <p class="psy-meta">Клинический психолог (МГУ), схема-терапевт, КПТ- и EMDR-терапевт · <strong>Личный приём в Москве: 6000 ₽ | Онлайн-консультация: 5000 ₽ (60 мин)</strong></p>
+        </div>
+        <div class="psy-contact">TG: @dubrovina_psy</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/ksenia-dubrovina/b17_1.jpg" alt="#17 Дубровина Ксения Александровна — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            <img class="orig-thumb" src="assets/ksenia-dubrovina/taplink_1.jpg" alt="Доп. фото Дубровина Ксения Александровна" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/ksenia-dubrovina/hero.jpg" alt="#17 Дубровина Ксения Александровна — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/ksenia-dubrovina/standing.jpg" alt="#17 Дубровина Ксения Александровна — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/ksenia-dubrovina/quote.jpg" alt="#17 Дубровина Ксения Александровна — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Telegram">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#18</span>
+          <span class="badge-src">Telegram</span>
+          <h2>Жакун Алексей</h2>
+          <p class="psy-meta">Клинический психолог, магистр психологии, исследователь, супервизор · <strong>Сессия 60 мин: 7500 ₽ | Клиническое интервью 2 ч: 15000 ₽</strong></p>
+        </div>
+        <div class="psy-contact">TG: канал @ekszist (запись в ЛС автора)</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/alexey-zhakun/b17_1.jpg" alt="#18 Жакун Алексей — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/alexey-zhakun/hero.jpg" alt="#18 Жакун Алексей — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/alexey-zhakun/standing.jpg" alt="#18 Жакун Алексей — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/alexey-zhakun/quote.jpg" alt="#18 Жакун Алексей — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Telegram">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#19</span>
+          <span class="badge-src">Telegram</span>
+          <h2>Елисеева Анастасия</h2>
+          <p class="psy-meta">Кризисный психолог (выгорание, высокая ответственность, кризисы) · <strong>10 000 ₽ очно в Москве (онлайн до 7 000 ₽)</strong></p>
+        </div>
+        <div class="psy-contact">TG: @korolenkopsy</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/anastasia-eliseeva/tg_4.jpg" alt="#19 Елисеева Анастасия — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            <img class="orig-thumb" src="assets/anastasia-eliseeva/tg_6.jpg" alt="Доп. фото Елисеева Анастасия" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anastasia-eliseeva/hero.jpg" alt="#19 Елисеева Анастасия — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anastasia-eliseeva/standing.jpg" alt="#19 Елисеева Анастасия — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/anastasia-eliseeva/quote.jpg" alt="#19 Елисеева Анастасия — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+    <article class="psy-row" data-group="Telegram">
+      <div class="psy-head">
+        <div>
+          <span class="badge-num">#20</span>
+          <span class="badge-src">Telegram</span>
+          <h2>Алимова Юлия</h2>
+          <p class="psy-meta">Практикующий психолог, ACT / IFS / психодрама-терапевт · <strong>5 000 ₽ (очно м. Чеховская и онлайн, 55 мин)</strong></p>
+        </div>
+        <div class="psy-contact">TG: @etoyajulia</div>
+      </div>
+      <div class="photo-grid">
+        <figure class="photo-card orig">
+          <figcaption>Исходное фото</figcaption>
+          <div class="img-wrap">
+            <img src="assets/yulia-alimova/taplink_1.jpg" alt="#20 Алимова Юлия — Исходник" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+            
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>1. Hero (куб + рука у лица)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/yulia-alimova/hero.jpg" alt="#20 Алимова Юлия — Hero" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>2. Standing (в полный рост у куба)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/yulia-alimova/standing.jpg" alt="#20 Алимова Юлия — Standing" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+        <figure class="photo-card">
+          <figcaption>3. Quote (на бетонной скамье)</figcaption>
+          <div class="img-wrap">
+            <img src="generated/yulia-alimova/quote.jpg" alt="#20 Алимова Юлия — Quote" loading="lazy" onclick="openLightbox(this.src, this.alt)">
+          </div>
+        </figure>
+      </div>
+    </article>
+  </main>
+
+  <div id="lightbox" onclick="closeLightbox()">
+    <img id="lb-img" src="" alt="">
+    <p id="lb-cap"></p>
+  </div>
+
+  <script>
+    function openLightbox(src, alt) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lb-cap').textContent = alt;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+    function filterGroup(group, btn) {
+      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.psy-row').forEach(row => {
+        row.style.display = (group === 'all' || row.dataset.group === group) ? '' : 'none';
+      });
+    }
+  </script>
+</body>
+</html>
